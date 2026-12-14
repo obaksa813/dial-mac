@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dial is a free radial window switcher for Mac. Hold Command, tap Tab, point to a window and release.">
+<title>Dial • Window switcher for Mac</title>
+<link rel="icon" href="assets/dial.png">
+<style>
+:root{color-scheme:dark;--bg:#101216;--soft:#b9c3d3;--mint:#73ebd3;--line:#ffffff1c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% 10%,#202b4b 0,transparent 41rem),var(--bg);color:#fafbff;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+a{color:inherit;text-underline-offset:4px}a:hover{color:var(--mint)}:focus-visible{outline:3px solid var(--mint);outline-offset:5px}
+.wrap{width:min(1240px,90vw);margin:auto}
+header,nav,.brand,footer,.actions,.meta{display:flex;align-items:center;gap:22px}
+header,footer{justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
+nav,footer,.meta{font-size:14px;color:var(--soft)}nav a,.brand{text-decoration:none}
+.brand{font-size:25px;letter-spacing:-1px;font-weight:650;gap:6px}.brand img{width:46px;margin-left:-6px}
+.hero>*{min-width:0}.hero{display:grid;grid-template-columns:40% 60%;align-items:center;gap:0;padding:clamp(50px,6vw,98px) 0}
+.eyebrow{color:var(--mint);text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:650}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(44px,4.83vw,66px);letter-spacing:-.057em;line-height:1.025;font-weight:650;margin:18px 0 22px}h1 span{color:#aabaff}
+p{color:var(--soft)}.lead{max-width:390px;font-size:19px;padding-right:12px}
+kbd{display:inline-block;font:500 .88em -apple-system,BlinkMacSystemFont,sans-serif;background:#ffffff0d;border:1px solid #ffffff2b;border-bottom-width:2px;border-radius:6px;padding:0 6px;color:#fff}
+.actions{margin:30px 0 13px;flex-wrap:wrap;gap:16px}.primary{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;font-weight:650;letter-spacing:-.02em;border-radius:13px;text-decoration:none;background:#ecf1ff;color:#101827;box-shadow:0 5px 25px #667dff2e}.primary:hover{color:#111827;background:var(--mint)}
+.meta{gap:7px;font-size:13px;flex-wrap:wrap}.alt{font-size:14px}.stage{border:1px solid #ffffff20;border-radius:23px;background:#1e1e1e;overflow:hidden;box-shadow:0 28px 64px #0004}
+.stage img,.gallery img{width:100%;height:auto;display:block}figcaption{text-align:center;padding:14px 6px 0;font-size:14px;color:var(--soft)}
+.notice{border-radius:15px;background:#22242b;padding:18px 22px;display:flex;align-items:baseline;gap:14px;font-size:15px}.notice strong{white-space:nowrap;color:#ffe6aa}
+section{padding:65px 0;border-bottom:1px solid var(--line)}h2{font-size:clamp(31px,3.5vw,48px);letter-spacing:-.046em;line-height:1.12;margin-bottom:30px}
+.gallery,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.gallery a{display:flex;align-items:center;justify-content:center;background:#1e1e1e;border-radius:17px;overflow:hidden;aspect-ratio:1.42;border:1px solid var(--line)}.gallery img{object-fit:contain;height:100%}.gallery a:hover{border-color:var(--mint)}h3{font-size:20px;margin:18px 0 6px;letter-spacing:-.03em}
+.steps{counter-reset:step}.steps article:before{counter-increment:step;content:"0" counter(step);font-variant-numeric:tabular-nums;color:var(--mint);font-size:14px;font-weight:650}
+details{border-top:1px solid var(--line);padding:19px 0}summary{cursor:pointer;font-size:18px;font-weight:550}details p{max-width:780px;margin-top:10px}footer{padding:30px 0 50px;border:none;flex-wrap:wrap}
+@media(max-width:950px){.hero{grid-template-columns:1fr;gap:38px}.lead{max-width:540px}h1{font-size:clamp(38px,11.6vw,66px)}.notice{display:block}.notice p{margin-top:4px}.steps,.gallery{grid-template-columns:1fr;gap:30px}.gallery a{max-width:600px}section{padding:42px 0}.hero{padding:44px 0 30px}h3{margin-top:10px}}
+@media(max-width:520px){nav{gap:16px}nav a:first-child{display:none}header{padding:13px 0}.lead{font-size:17px}.actions{margin-top:23px}.primary{padding:13px 16px}.notice{font-size:14px}.stage{border-radius:13px}footer{gap:14px}.meta{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<header><a href="#top" class="brand"><img src="assets/dial.png" alt="">Dial</a><nav aria-label="Main"><a href="#features">Features</a><a href="#setup">Install</a><a href="#privacy">Privacy</a></nav></header>
+<main>
+<div class="hero">
+<div>
+<div class="eyebrow">Free for Mac &nbsp; / &nbsp; v1.2.1</div>
+<h1>Switch windows<br><span>with a flick.</span></h1>
+<p class="lead">Hold <kbd>⌘</kbd> and tap <kbd>Tab</kbd> to bring your windows to the pointer. Aim at one and release to switch.</p>
+<div class="actions"><a class="primary" download href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/Dial-1.2.1-macOS.dmg"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg> Download for Mac</a><a class="alt" download href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/Dial-1.2.1-macOS.zip">Get the ZIP</a></div>
+<div class="meta">macOS 15+ &nbsp; · &nbsp; Apple silicon &amp; Intel &nbsp; · &nbsp; 2.5 MB</div>
+</div>
+<figure><div class="stage"><a href="assets/preview.png"><img src="assets/preview.png" alt="Dial showing a window preview beside two rings of apps"></a></div><figcaption>The selected window stays in view alongside your other apps.</figcaption></figure>
+</div>
+<aside class="notice"><strong>Before installing</strong><p>This free build is ad hoc signed and has not been notarised by Apple. macOS may block it. <a href="https://support.apple.com/en-au/102445">Apple’s guidance on opening apps</a></p></aside>
+<section id="features"><h2>Make the wheel yours.</h2>
+<div class="gallery">
+<article><a href="assets/drag-pin.png"><img src="assets/drag-pin.png" alt="Dragging an app to an outer slot"></a><h3>Pin your favourites</h3><p>Drag an app to the outer ring to keep it in reach. Fill the gaps with other running apps.</p></article>
+<article><a href="assets/ring-settings.png"><img src="assets/ring-settings.png" alt="Settings for the size and direction of each ring"></a><h3>Choose your layout</h3><p>Choose one ring or two, set up to 12 apps per ring and use Tab to cycle through more windows.</p></article>
+<article><a href="assets/menu-preview.png"><img src="assets/menu-preview.png" alt="Menu bar app search and a large window preview"></a><h3>Search from the menu bar</h3><p>Find an app by name or pick a recent one. Turn on previews to see the selected window.</p></article>
+</div></section>
+<section id="setup"><h2>Get started.</h2>
+<div class="steps"><article><h3>Move Dial to Applications</h3><p>Open the disk image, drag Dial into Applications and eject the disk image. Open Dial from Applications. If macOS blocks the app, review <a href="https://support.apple.com/en-au/102445">Apple’s advice</a> before proceeding.</p></article>
+<article><h3>Try the sample wheel</h3><p>Choose Enable ⌘Tab and allow Accessibility in System Settings. Enable Input Monitoring only if Dial asks for it. You can also keep the standard Mac switcher.</p></article>
+<article><h3>Switch your first window</h3><p>Hold ⌘ and tap Tab. Tap again to cycle, release ⌘ to switch or press Escape to cancel. Press comma with the wheel open for Settings.</p></article></div>
+</section>
+<section id="privacy"><h2>Privacy and support.</h2>
+<details open><summary>What does Dial access?</summary><p>Dial runs locally. It uses Accessibility to identify and focus windows and listens for switching shortcuts and pointer gestures. It does not log typed text, send analytics or require an account. Pins and preferences stay on your Mac.</p></details>
+<details><summary>Are window previews optional?</summary><p>Yes. In Dial Settings → Windows, allow Screen Recording to show previews. Dial keeps the selected image in memory and does not save it. Without access, you can still use app icons and window titles.</p></details>
+<details><summary>How do I update or remove Dial?</summary><p>Quit Dial from the menu bar before replacing the copy in Applications. Your settings stay on your Mac. macOS may request permissions again after updates. To uninstall, turn off launch at login, quit Dial and move it to the Bin.</p></details>
+<details><summary>How do I verify the download?</summary><p>Compare the SHA-256 digest of the downloaded file with <a href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/SHA256SUMS.txt">the release checksums</a>. This checks the file against this release. It does not establish Apple approval.</p></details>
+</section></main>
+<footer><span>Dial &nbsp; · &nbsp; 1.2.1 &nbsp; · &nbsp; macOS</span><a href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/SHA256SUMS.txt">SHA-256 checksums</a><a href="#top">Back to top ↑</a></footer>
+</div>
+</body>
+</html>
