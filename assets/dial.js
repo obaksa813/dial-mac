@@ -50,13 +50,15 @@ document.addEventListener('keydown',e=>{
     if(e.key==='Escape' && navigation.classList.contains('open')){menuState(false);menu.focus()}
 });
 
-const options=[...document.querySelectorAll('.switches button')];
+const options=[...document.querySelectorAll('.switches > button')];
 const settings=document.querySelector('.settings');
 function activate(option){
     for(const item of options){
         const chosen=item===option;
         item.setAttribute('aria-expanded',chosen);
-        document.getElementById(item.getAttribute('aria-controls')).hidden=!chosen;
+        const description=document.getElementById(item.getAttribute('aria-controls'));
+        description.hidden=!chosen;
+        if(description.nextElementSibling?.classList.contains('adjust'))description.nextElementSibling.hidden=!chosen;
     }
     const file='assets/'+option.dataset.src;
     const img=settings.querySelector('img');

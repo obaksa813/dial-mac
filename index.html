@@ -13,8 +13,10 @@
 <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/dusk.webp" as="image">
 <link rel="preload" href="assets/wheel.jpg" as="image">
-<link rel="stylesheet" href="assets/dial.css">
-<script defer src="assets/dial.js"></script>
+<link rel="stylesheet" href="assets/dial.css?v=2">
+<link rel="stylesheet" href="assets/demos.css">
+<script defer src="assets/dial.js?v=2"></script>
+<script defer src="assets/demos.js"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -61,50 +63,50 @@
 </div>
 </div>
 <section class="features container section" id="features">
-<div class="headline"><p class="label">Features</p><h2>Find the right window.</h2></div>
+<div class="headline"><h2>Try Dial in your browser.</h2><p>These examples use sample apps and windows. Your Mac stays untouched.</p></div>
 <article class="wide panel">
 <div class="copy"><svg class="i"><use href="#window"/></svg><h3>See it before you switch.</h3>
-<p>Two documents in the same app? Dial lists each window separately. Select one to see its title and a large preview alongside the wheel.</p>
-<p>A quick ⌘Tab still takes you straight back to the previous window.</p>
+<p>Choose an icon to preview its window. Try the two Preview icons to switch between a photo and a screenshot.</p>
+<p>Right-click an icon for more actions, or use the menu below the wheel.</p>
 <a class="inline" href="#previews">How previews work <svg class="i"><use href="#next"/></svg></a></div>
 <a class="art zoom" href="assets/window-demo.webp" aria-label="Expand the window preview screenshot"><img src="assets/window-demo.webp" width="2112" height="1004" alt="A photo of a mountain sunset selected in Preview next to the Dial wheel" loading="lazy"><span><svg class="i"><use href="#expand"/></svg></span></a>
 </article>
 <div class="pair">
 <article class="panel">
 <div class="copy"><svg class="i"><use href="#pin"/></svg><h3>Pin your everyday apps.</h3>
-<p>Drag an app to the outer ring to give it a permanent spot. Leave room for other running apps or reserve the whole ring for favourites.</p></div>
+<p>Drag an app to the outer ring, or tap an icon to pin it. Tap a pin to remove it. Your pins appear in the menu bar demo too.</p></div>
 <a class="art pinned zoom" href="assets/drag-pin.png" aria-label="Expand the drag to pin screenshot"><img loading="lazy" src="assets/drag-pin.png" alt="Maps being pinned in the fourth outer slot" width="957" height="957"><span><svg class="i"><use href="#expand"/></svg></span></a>
 </article>
 <article class="panel">
 <div class="copy"><svg class="i"><use href="#search"/></svg><h3>Search from the menu bar.</h3>
-<p>Type a few letters to find an app, even one that isn’t running. Use the arrow keys to browse results and press Return to open it.</p></div>
+<p>Try searching for Calculator, then press Return to open it. Switch to Pinned to see your favourites.</p></div>
 <a class="art finder zoom" href="assets/menu-preview.png" aria-label="Expand the app search screenshot"><img loading="lazy" src="assets/menu-preview.png" alt="Menu bar app search with a window preview" width="1668" height="1108"><span><svg class="i"><use href="#expand"/></svg></span></a>
 </article>
 </div>
 <div class="extra">
-<article><h4>Right-click for actions</h4><p>Hide an app, minimise a window, reveal it in Finder or toggle full screen. Close, Quit and Force Quit sit together at the bottom.</p></article>
-<article><h4>Switch on any display</h4><p>The wheel opens near your pointer on the display you’re using. A small movement picks a direction, even when you’re close to an edge.</p></article>
-<article><h4>Bring back hidden windows</h4><p>Include minimised windows so you can bring them back directly, or filter out hidden apps to keep the wheel short.</p></article>
+<article><h4>Right-click for actions</h4><p>Open the menu on a sample app. Try hiding Notes, then bring it back.</p></article>
+<article><h4>Switch on any display</h4><p>Click anywhere on either display. Dial keeps the wheel within reach, even near an edge.</p></article>
+<article><h4>Restore a window</h4><p>Minimise the photo, then select its icon to bring it back into view.</p></article>
 </div>
 </section>
 <section id="customise" class="studio">
 <div class="container section tour">
-<div class="choices"><p class="label">Preferences</p><h2>Set up your wheel.</h2>
+<div class="choices"><h2>Make it yours.</h2>
 <div class="switches" aria-label="Settings tour">
 <button aria-expanded="true" aria-controls="rings" data-src="ring-settings.png">Rings &amp; pins</button>
-<p id="rings">Pick one or two rings, with up to 12 apps on each. Set the first position and direction, then use Tab to reach extra pages.</p>
+<p id="rings">Choose up to 12 apps per ring. Turn the outer ring off for a simpler layout.</p>
 <button aria-expanded="false" aria-controls="controls" data-src="controls.webp">Pointer &amp; keys</button>
-<p id="controls" hidden>Adjust how far you need to move before a window is selected. Enable arrow keys, repeat, number shortcuts or click to confirm.</p>
+<p id="controls" hidden>Move over the wheel or focus an icon and try the arrow keys.</p>
 <button aria-expanded="false" aria-controls="style" data-src="appearance.webp">Appearance</button>
-<p id="style" hidden>Choose the wheel diameter and icon brightness. Add a selection accent, running indicators or window counts.</p>
+<p id="style" hidden>Change the size, colour and brightness of the wheel.</p>
 <button aria-expanded="false" aria-controls="windows" data-src="windows.webp">Window behaviour</button>
-<p id="windows" hidden>Group windows by app or show each one separately. Set the preview delay and choose whether Force Quit asks for confirmation.</p>
+<p id="windows" hidden>Try the two Preview windows together or separately. These choices also update the window demo above.</p>
 </div></div>
 <a class="settings zoom" href="assets/ring-settings.png" aria-label="Expand the selected settings screenshot"><img loading="lazy" src="assets/ring-settings.png" alt="Dial Settings — Rings and pins" width="1612" height="1036"><span><svg class="i"><use href="#expand"/></svg></span></a>
 </div>
 </section>
 <section id="shortcuts" class="container section split">
-<div><p class="label">Shortcuts</p><h2>Keep your hands <br>on the keyboard.</h2><p class="sub">Hold Command to keep the wheel open. Release it to switch to the highlighted window.</p></div>
+<div><h2>Keyboard shortcuts.</h2><p class="sub">Select a shortcut to try it here. On your Mac, hold Command to cycle and release it to switch.</p></div>
 <dl class="keys">
 <div><dt>Open Dial or cycle forwards</dt><dd><kbd>⌘</kbd><kbd>Tab</kbd></dd></div>
 <div><dt>Cycle backwards</dt><dd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>Tab</kbd></dd></div>
@@ -115,7 +117,7 @@
 </dl>
 </section>
 <section class="container section split support" id="support">
-<div><p class="label">Support</p><h2>Getting started.</h2>
+<div><h2>Getting started.</h2>
 <a class="inline" href="https://github.com/obaksa813/dial-mac/issues">Report a problem <svg class="i"><use href="#external"/></svg></a></div>
 <div class="questions">
 <details id="install" open><summary>How do I install Dial?</summary>
@@ -143,6 +145,6 @@
 <a href="https://unsplash.com/photos/layered-mountain-peaks-at-sunset-with-orange-sky-zSiqe6j9Aao">Photography by Ahmet Yüksek</a></div>
 </div>
 </footer>
-<dialog aria-label="Screenshot"><button aria-label="Close screenshot" autofocus>×</button><img alt=""></dialog>
+<dialog class="lightbox" aria-label="Screenshot"><button aria-label="Close screenshot" autofocus>×</button><img alt=""></dialog>
 </body>
 </html>

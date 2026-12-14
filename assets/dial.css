@@ -54,7 +54,7 @@ figcaption{margin-top:17px;gap:8px;justify-content:center;color:white;font-size:
 figcaption .i{fill:white;stroke-width:1.25}
 @media(pointer:coarse){.desktop{display:none}.touch{display:inline}}
 .section{padding-block:clamp(76px,8vw,120px)}
-.label{font:500 12px/1.4 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+
 h2{font-size:clamp(40px,4.35vw,62px)}
 h3{font-size:clamp(29px,2.6vw,39px);letter-spacing:-.021em}
 h4{font-size:22px;letter-spacing:-.023em}
@@ -80,19 +80,19 @@ h4{font-size:22px;letter-spacing:-.023em}
 .pinned{background:linear-gradient(130deg,#ede5dd,#f9d3b7)}
 .pinned img{position:absolute;top:6%;width:75%;clip-path:circle(45%);filter:none}
 .pinned:before{content:"";position:absolute;top:12%;width:67%;aspect-ratio:1;border-radius:50%;box-shadow:0 18px 40px #553d3355}
-.finder{background:linear-gradient(140deg,#d7e6ee,#a3bfd3)}
+.finder,dialog.lightbox img[src$="menu-preview.png"]{background:#293853 url(dusk.webp) center/cover}dialog.lightbox img[src$="menu-preview.png"]{padding:4vmin}
 .finder img{position:absolute;top:13%;width:85%;border-radius:13px;box-shadow:0 20px 34px #0a1b3040}
 .extra{grid-template-columns:repeat(3,1fr);gap:5%;margin-top:64px}
 .extra article{border-top:1px solid var(--line);padding-top:28px}
 .extra p{font-size:16px;margin-top:12px}
 .studio{background:var(--dark);color:white}
-.studio .label{color:#a7baff}
+
 .tour{grid-template-columns:35% 58%;gap:7%;align-items:center}
 .switches{margin-top:36px;border-bottom:1px solid #ffffff30}
-.switches button{display:flex;align-items:center;justify-content:space-between;font-size:20px;line-height:1.3;letter-spacing:-.03em;font-weight:500;width:100%;border-top:1px solid #ffffff30;padding-block:17px;color:#aeb7c6}
-.switches button:hover,.switches button[aria-expanded=true]{color:white}
-.switches button:after{content:"+";font-size:24px;font-weight:400}
-.switches button[aria-expanded=true]:after{content:"−";color:#a7baff}
+.switches>button{display:flex;align-items:center;justify-content:space-between;font-size:20px;line-height:1.3;letter-spacing:-.03em;font-weight:500;width:100%;border-top:1px solid #ffffff30;padding-block:17px;color:#aeb7c6}
+.switches>button:hover,.switches>button[aria-expanded=true]{color:white}
+.switches>button:after{content:"+";font-size:24px;font-weight:400}
+.switches>button[aria-expanded=true]:after{content:"−";color:#a7baff}
 .switches p{padding:0 15px 22px 0;color:#c1c8d5;font-size:16px}
 .settings{position:relative;display:block;background:#272931;border-radius:14px;box-shadow:0 32px 90px #01091670,0 0 0 1px #ffffff20}
 .settings img{border-radius:inherit;width:100%;height:auto}
@@ -120,9 +120,9 @@ footer{background:var(--dark);color:white}
 .fine nav{gap:25px}
 dialog{border:0;background:none;padding:0;max-width:94vw;max-height:95vh;overflow:visible}
 dialog::backdrop{background:#080c18dc;backdrop-filter:blur(9px)}
-dialog img{border-radius:12px;max-height:86vh;max-width:90vw;object-fit:contain}
-dialog img[src$="window-demo.webp"]{background:#dbe2ef}
-dialog button{position:absolute;top:-15px;right:-15px;border-radius:50%;width:38px;height:38px;background:white;color:var(--ink);font-size:25px;line-height:1}
+dialog.lightbox img{border-radius:12px;max-height:86vh;max-width:90vw;object-fit:contain}
+dialog.lightbox img[src$="window-demo.webp"]{background:#dbe2ef}
+dialog.lightbox button{position:absolute;top:-15px;right:-15px;border-radius:50%;width:38px;height:38px;background:white;color:var(--ink);font-size:25px;line-height:1}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:1040px){
 .container{width:89%}header nav{gap:24px}
@@ -176,14 +176,14 @@ figcaption,aside{font-size:12px}
 .demo{width:min(80%,320px)}
 .mast-foot{padding:14px 0 21px}
 .section{padding-block:56px}.headline{margin-bottom:28px}
-.label{margin-bottom:13px;font-size:11px}
+
 h2,.split h2{font-size:37px}h3{font-size:27px}h4{font-size:20px}
 .copy{padding:25px 22px}.copy>.i{width:25px;height:25px;margin-bottom:21px}
 .copy p,.sub,.questions p,.extra p{font-size:15.5px}.copy p{margin-top:10px}
 .pair .copy{padding-bottom:23px}.art span,.settings span{width:30px;height:30px}.art span{bottom:10px;right:10px}
 .pair .art{aspect-ratio:1.55}.pinned img{width:89%}.pinned:before{width:79%}.finder img{width:90%}
 .wide .art{padding:10% 1%}
-.switches{margin-top:24px}.switches button{font-size:18px;padding-block:14px}
+.switches{margin-top:24px}.switches>button{font-size:18px;padding-block:14px}
 .tour,.split{gap:26px}
 .keys div{font-size:15px;padding:15px 0;gap:6px}.keys kbd{height:28px;padding:0 6px;min-width:27px;font-size:14px}small{display:block;margin:2px 0 0}
 dd{font-size:12px;gap:4px}.sub,.support .inline{margin-top:15px}
