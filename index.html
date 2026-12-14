@@ -3,163 +3,146 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dial — Window switcher for Mac</title>
-<meta name="description" content="A free window switcher for Mac. Hold Command, tap Tab and point to a window. Try the wheel in your browser.">
+<title>Dial for Mac — Radial window switcher</title>
+<meta name="description" content="Switch windows with a flick of your pointer. Try Dial’s wheel, explore window previews and pinned apps, and download the free Mac app.">
+<meta name="theme-color" content="#232237">
+<meta property="og:title" content="Dial for Mac">
+<meta property="og:description" content="A radial window switcher for macOS. Try the wheel in your browser.">
+<meta property="og:image" content="https://obaksa813.github.io/dial-mac/assets/preview.png">
 <link rel="icon" href="assets/dial.png">
+<link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/dusk.webp" as="image">
 <link rel="preload" href="assets/wheel.jpg" as="image">
-<style>
-:root{--ink:#22221f;--paper:#f9f8f4;--muted:#62635e;--line:#dad9d3;--blue:#244fd2}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.54 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:#a2a19a}
-a:hover{color:var(--blue);text-decoration-color:currentColor}
-:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
-main,footer{width:min(92%,1000px);margin:auto}
-p,h1,h2,figure{margin:0}
-.intro{display:grid;grid-template-columns:46fr 54fr;align-items:center;gap:3%;padding:clamp(76px,11vh,140px) 0 clamp(82px,11vh,140px)}
-.name{display:flex;align-items:center;gap:14px;margin:0 0 22px -10px}
-.name img{width:94px;height:94px;clip-path:inset(9.7% round 21%)}
-h1{font:normal 90px/.96 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
-h2{font:normal 34px/1.14 Georgia,"Times New Roman",serif;letter-spacing:-.04em}
-.description{font-size:clamp(21px,2vw,25px);line-height:1.3;font-weight:500;letter-spacing:-.033em}
-.intro-text{max-width:391px;margin-top:14px;font-size:18px;color:#50514e;line-height:1.63;letter-spacing:-.012em}
-kbd{font-family:inherit;font-size:.86em;border:1px solid #cccac3;border-bottom-width:2px;border-radius:5px;padding:1px 5px;background:#fff;color:#252522;white-space:nowrap}
-.downloads{display:flex;align-items:center;gap:19px;margin:31px 0 12px;font-size:15px}
-.primary{display:inline-flex;align-items:center;gap:9px;padding:12px 19px;font-size:16px;letter-spacing:-.015em;background:var(--blue);color:#fff;border-radius:10px;text-decoration:none;font-weight:550;box-shadow:inset 0 0 0 1px #0001,0 2px 2px #0001}
-.primary:hover{background:#183cac;color:white}
-.meta,aside,footer{font-size:14px;line-height:1.55;color:var(--muted)}
-aside{margin-top:15px;max-width:380px}
-.demo{position:relative;width:94%;max-width:460px;justify-self:center;aspect-ratio:1;isolation:isolate}
-.dial{position:absolute;inset:5.7%;border-radius:50%;box-shadow:0 22px 32px -8px #181e2938,0 4px 7px #151e2a30,0 0 0 1px #0003;background:#202528 url(assets/wheel.jpg) 0 0/400% 200% no-repeat;touch-action:pan-y;cursor:crosshair;user-select:none}
-.ticks,.needle{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#b4b3ac;stroke-width:1.25;pointer-events:none}
-.needle{stroke:var(--blue);stroke-width:3.4;stroke-linecap:round}
-figcaption{position:absolute;right:0;bottom:-3%;font:italic 21px/1 Georgia,serif;letter-spacing:-.04em;color:var(--blue);transform:rotate(-7deg);white-space:nowrap}
-figcaption svg{position:absolute;width:49px;height:51px;bottom:107%;left:32%;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
-.tap{display:none}
-.notes{border-top:1px solid var(--line);padding:44px 0 50px;display:grid;grid-template-columns:34fr 66fr;align-items:start}
-details{border-bottom:1px solid var(--line)}
-details:last-child{border:0}
-summary{position:relative;padding:18px 34px 18px 0;cursor:pointer;font-size:18px;letter-spacing:-.02em;font-weight:500;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font:normal 22px/1 -apple-system,Arial,sans-serif;position:absolute;right:4px;top:20px;color:#676861}
-details:first-child summary{padding-top:6px}
-details:first-child summary:after{top:8px}
-details[open] summary:after{content:"−"}
-summary:hover{color:var(--blue)}
-details p{color:#53544d;font-size:16px;max-width:600px;padding:0 12px 18px 0}
-details img{display:block;max-height:390px;max-width:100%;margin:0 0 20px;border-radius:8px}
-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);padding:25px 0 45px}
-footer nav{display:flex;flex-wrap:wrap;gap:20px}
-@media(pointer:coarse){.tap{display:inline}.mouse{display:none}}
-@media(max-width:810px){
-main,footer{width:min(87%,540px)}.intro{grid-template-columns:1fr;padding:45px 0 64px;gap:40px}
-.name{margin:0 0 14px -9px;gap:10px}.name img{width:75px;height:75px}h1{font-size:72px}
-.intro-text{font-size:17px;margin-top:11px;line-height:1.55}.downloads{margin:24px 0 10px}
-.meta,aside,footer{font-size:13px}aside{margin-top:11px}.demo{max-width:390px;width:96%}
-.notes{grid-template-columns:1fr;gap:22px;padding:32px 0 24px}h2{font-size:30px}summary{font-size:17px}
-footer nav{gap:15px}figcaption{font-size:19px;bottom:-6%}figcaption svg{width:36px;height:37px}
-}
-@media(max-width:370px){.primary{font-size:15px;padding:11px 14px}.downloads{gap:12px}.description{font-size:20px}}
-</style>
+<link rel="stylesheet" href="assets/dial.css">
+<script defer src="assets/dial.js"></script>
 </head>
 <body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="mark" viewBox="0 0 40 40"><path d="M35.2 14.5A16.2 16.2 0 1 1 23.4 4.16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="20" r="3.1"/><circle cx="31.2" cy="8.6" r="4.4"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 10V3h7m4 18h7v-7M3 3l6 6m12 12-6-6"/></symbol>
+<symbol id="pointer" viewBox="0 0 24 24"><path d="M4 3l16.5 8-7 2.5-2.5 7L4 3Z"/></symbol>
+<symbol id="window" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M3 9h18M6.5 6.5h.1m3 0h.1"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M6 3h12l-2 4v4l3 3v1H5v-1l3-3V7L6 3ZM12 15v7"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+</svg>
+<a href="#features" class="skip">Skip to features</a>
 <main>
-<section class="intro" aria-label="Dial for Mac">
-<div>
-<div class="name"><img src="assets/dial.png" alt="" width="94" height="94"><h1>Dial</h1></div>
-<p class="description">A window switcher for Mac.</p>
-<p class="intro-text">Hold <kbd>⌘</kbd> and tap <kbd>Tab</kbd> to bring up the wheel. Point at a window and release <kbd>⌘</kbd> to switch.</p>
-<div class="downloads">
-<a class="primary" download href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/Dial-1.2.1-macOS.dmg"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg>Download for Mac</a>
-<a download href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/Dial-1.2.1-macOS.zip">Get the ZIP</a>
-</div>
-<p class="meta">Free · 2.5 MB · macOS 15 or later · Apple silicon &amp; Intel</p>
-<aside><p>Dial has not been notarised by Apple. macOS may block it. <a href="https://support.apple.com/en-au/102445">Apple’s guide</a></p></aside>
+<div class="mast" id="top">
+<header class="container">
+<a class="brand" href="#top" aria-label="Dial home"><svg aria-hidden="true"><use href="#mark"/></svg>Dial</a>
+<nav id="navigation" aria-label="Main"><a href="#features">Features</a><a href="#customise">Customise</a><a href="#shortcuts">Shortcuts</a><a href="#support">Support</a></nav>
+<a class="build" href="https://github.com/obaksa813/dial-mac/releases/tag/v1.2.1">Release notes <svg class="i"><use href="#external"/></svg></a>
+<button class="menu" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span></button>
+</header>
+<section class="hero container" aria-label="Dial for Mac">
+<div class="intro">
+<div class="product"><img src="assets/dial.png" width="40" height="40" alt=""> Dial for Mac <span class="version">v1.2.1</span></div>
+<h1>Your windows,<br>one flick away.</h1>
+<p class="lead">Hold <kbd>⌘</kbd> and tap <kbd>Tab</kbd> to open the wheel. Point to a window, then release <kbd>⌘</kbd>.</p>
+<div class="actions"><a class="button" href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/Dial-1.2.1-macOS.dmg" download><svg class="i"><use href="#down"/></svg> Download for Mac</a>
+<a class="zip" href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/Dial-1.2.1-macOS.zip" download>Get the ZIP <svg class="i"><use href="#down"/></svg></a></div>
+<p class="spec">Free &nbsp;·&nbsp; 2.5 MB &nbsp;·&nbsp; macOS 15+ &nbsp;·&nbsp; Apple silicon &amp; Intel</p>
 </div>
 <figure class="demo">
+<div class="orbit">
 <svg class="ticks" viewBox="0 0 460 460" aria-hidden="true"></svg>
-<svg class="needle" viewBox="0 0 460 460" aria-hidden="true"><path d="M230 2v14"/></svg>
-<div class="dial" role="slider" tabindex="0" aria-label="Try the wheel with the arrow keys" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1" aria-valuetext="Mail"></div>
-<figcaption><span class="mouse">Try the wheel</span><span class="tap">Tap an icon</span>
-<svg viewBox="0 0 50 52" aria-hidden="true"><path d="M44 47C49 29 36 11 9 9M18 3L7 9l10 8"/></svg></figcaption>
+<svg class="needle" viewBox="0 0 460 460" aria-hidden="true"><path d="M230 2v15"/></svg>
+<div class="dial" role="slider" tabindex="0" aria-label="Demo wheel. Use the arrow keys to select an app." aria-valuemin="1" aria-valuemax="8" aria-valuenow="1" aria-valuetext="Mail"></div>
+</div>
+<figcaption><svg class="i"><use href="#pointer"/></svg><span class="desktop">Move over the wheel to try it</span><span class="touch">Tap an icon to try the wheel</span></figcaption>
 </figure>
 </section>
-<section class="notes" aria-labelledby="notes"><h2 id="notes">Using Dial</h2>
-<div>
-<details id="install" open>
-<summary>Installing on your Mac</summary>
-<p>Open the disk image, drag Dial into Applications and eject the disk image. Open Dial from Applications. You’ll find it in the menu bar.</p>
-<p>Try the sample wheel, then choose <strong>Enable ⌘Tab</strong>. Allow Accessibility in System Settings → Privacy &amp; Security so Dial can switch windows. Only allow Input Monitoring if prompted.</p>
-</details>
-<details>
-<summary>Switching with the keyboard</summary>
-<p>A quick <kbd>⌘</kbd> <kbd>Tab</kbd> goes back to your previous window. Keep holding Command and tap Tab to cycle, or add Shift to go backwards. Escape cancels. Press comma while the wheel is open for Settings.</p>
-</details>
-<details>
-<summary>Keeping an app in the same spot</summary>
-<p>Drag an app onto the outer ring to pin it. You can also right-click to pin or unpin it. In Settings → Rings, choose how many apps fit on each ring and whether spare slots show running apps.</p>
-<a href="assets/drag-pin.png"><img loading="lazy" src="assets/drag-pin.png" alt="Dragging Maps to the fourth slot on the outer ring"></a>
-<a href="assets/ring-settings.png"><img loading="lazy" src="assets/ring-settings.png" alt="Settings for the number of apps in each ring"></a>
-</details>
-<details>
-<summary>Window previews and privacy</summary>
-<p>Turn on previews in Settings → Windows and allow Screen Recording. You can skip this and use the app icons and window titles instead.</p>
-<a href="assets/preview.png"><img loading="lazy" src="assets/preview.png" alt="A window preview beside the wheel"></a>
-<p>Dial keeps previews in memory. It listens for shortcuts and gestures without recording what you type. Your preferences and pins stay on your Mac. Dial has no analytics.</p>
-<a href="assets/menu-preview.png"><img loading="lazy" src="assets/menu-preview.png" alt="A window preview beside the menu bar list"></a>
-</details>
-<details>
-<summary>Updating or removing Dial</summary>
-<p>Quit Dial from its menu bar icon before replacing it in Applications. Your settings carry over, although macOS may ask for permissions again.</p>
-<p>To go back to the Mac switcher, turn off <strong>Enable Command+Tab takeover</strong>. To uninstall Dial, disable launch at login, quit Dial and move it to the Bin.</p>
-</details>
+<div class="mast-foot container">
+<aside><p>Dial has not been notarised by Apple. macOS may block it. <a href="https://support.apple.com/en-au/102445">Apple’s guide</a></p></aside>
+<a href="#features" class="explore">Explore Dial <svg class="i"><use href="#next"/></svg></a>
+</div>
+</div>
+<section class="features container section" id="features">
+<div class="headline"><p class="label">Features</p><h2>Find the right window.</h2></div>
+<article class="wide panel">
+<div class="copy"><svg class="i"><use href="#window"/></svg><h3>See it before you switch.</h3>
+<p>Two documents in the same app? Dial lists each window separately. Select one to see its title and a large preview alongside the wheel.</p>
+<p>A quick ⌘Tab still takes you straight back to the previous window.</p>
+<a class="inline" href="#previews">How previews work <svg class="i"><use href="#next"/></svg></a></div>
+<a class="art zoom" href="assets/window-demo.webp" aria-label="Expand the window preview screenshot"><img src="assets/window-demo.webp" width="2112" height="1004" alt="A photo of a mountain sunset selected in Preview next to the Dial wheel" loading="lazy"><span><svg class="i"><use href="#expand"/></svg></span></a>
+</article>
+<div class="pair">
+<article class="panel">
+<div class="copy"><svg class="i"><use href="#pin"/></svg><h3>Pin your everyday apps.</h3>
+<p>Drag an app to the outer ring to give it a permanent spot. Leave room for other running apps or reserve the whole ring for favourites.</p></div>
+<a class="art pinned zoom" href="assets/drag-pin.png" aria-label="Expand the drag to pin screenshot"><img loading="lazy" src="assets/drag-pin.png" alt="Maps being pinned in the fourth outer slot" width="957" height="957"><span><svg class="i"><use href="#expand"/></svg></span></a>
+</article>
+<article class="panel">
+<div class="copy"><svg class="i"><use href="#search"/></svg><h3>Search from the menu bar.</h3>
+<p>Type a few letters to find an app, even one that isn’t running. Use the arrow keys to browse results and press Return to open it.</p></div>
+<a class="art finder zoom" href="assets/menu-preview.png" aria-label="Expand the app search screenshot"><img loading="lazy" src="assets/menu-preview.png" alt="Menu bar app search with a window preview" width="1668" height="1108"><span><svg class="i"><use href="#expand"/></svg></span></a>
+</article>
+</div>
+<div class="extra">
+<article><h4>Right-click for actions</h4><p>Hide an app, minimise a window, reveal it in Finder or toggle full screen. Close, Quit and Force Quit sit together at the bottom.</p></article>
+<article><h4>Switch on any display</h4><p>The wheel opens near your pointer on the display you’re using. A small movement picks a direction, even when you’re close to an edge.</p></article>
+<article><h4>Bring back hidden windows</h4><p>Include minimised windows so you can bring them back directly, or filter out hidden apps to keep the wheel short.</p></article>
+</div>
+</section>
+<section id="customise" class="studio">
+<div class="container section tour">
+<div class="choices"><p class="label">Preferences</p><h2>Set up your wheel.</h2>
+<div class="switches" aria-label="Settings tour">
+<button aria-expanded="true" aria-controls="rings" data-src="ring-settings.png">Rings &amp; pins</button>
+<p id="rings">Pick one or two rings, with up to 12 apps on each. Set the first position and direction, then use Tab to reach extra pages.</p>
+<button aria-expanded="false" aria-controls="controls" data-src="controls.webp">Pointer &amp; keys</button>
+<p id="controls" hidden>Adjust how far you need to move before a window is selected. Enable arrow keys, repeat, number shortcuts or click to confirm.</p>
+<button aria-expanded="false" aria-controls="style" data-src="appearance.webp">Appearance</button>
+<p id="style" hidden>Choose the wheel diameter and icon brightness. Add a selection accent, running indicators or window counts.</p>
+<button aria-expanded="false" aria-controls="windows" data-src="windows.webp">Window behaviour</button>
+<p id="windows" hidden>Group windows by app or show each one separately. Set the preview delay and choose whether Force Quit asks for confirmation.</p>
+</div></div>
+<a class="settings zoom" href="assets/ring-settings.png" aria-label="Expand the selected settings screenshot"><img loading="lazy" src="assets/ring-settings.png" alt="Dial Settings — Rings and pins" width="1612" height="1036"><span><svg class="i"><use href="#expand"/></svg></span></a>
+</div>
+</section>
+<section id="shortcuts" class="container section split">
+<div><p class="label">Shortcuts</p><h2>Keep your hands <br>on the keyboard.</h2><p class="sub">Hold Command to keep the wheel open. Release it to switch to the highlighted window.</p></div>
+<dl class="keys">
+<div><dt>Open Dial or cycle forwards</dt><dd><kbd>⌘</kbd><kbd>Tab</kbd></dd></div>
+<div><dt>Cycle backwards</dt><dd><kbd>⌘</kbd><kbd>⇧</kbd><kbd>Tab</kbd></dd></div>
+<div><dt>Choose a numbered icon</dt><dd><kbd>1</kbd> – <kbd>9</kbd> or <kbd>0</kbd></dd></div>
+<div><dt>Move between icons <small>Optional</small></dt><dd><kbd>←</kbd><kbd>→</kbd></dd></div>
+<div><dt>Open Settings while switching</dt><dd><kbd>⌘</kbd><kbd>,</kbd></dd></div>
+<div><dt>Cancel without switching</dt><dd><kbd>Esc</kbd></dd></div>
+</dl>
+</section>
+<section class="container section split support" id="support">
+<div><p class="label">Support</p><h2>Getting started.</h2>
+<a class="inline" href="https://github.com/obaksa813/dial-mac/issues">Report a problem <svg class="i"><use href="#external"/></svg></a></div>
+<div class="questions">
+<details id="install" open><summary>How do I install Dial?</summary>
+<p>Download the disk image, drag Dial into Applications and eject the disk image. Open Dial from Applications. Its icon appears in your menu bar.</p>
+<p>Try the sample wheel first. Choose <strong>Enable ⌘Tab</strong> when you’re ready to use it across your Mac. You can also keep the standard Mac switcher and use Dial from the menu bar.</p></details>
+<details><summary>Why might macOS block the download?</summary>
+<p>Dial 1.2.1 uses a local signature. If macOS stops it from opening, review <a href="https://support.apple.com/en-au/102445">Apple’s guidance on downloaded apps</a>. Only open software you trust. Leave your Mac’s security protections enabled.</p></details>
+<details><summary>Which permissions does Dial need?</summary>
+<p>Allow Accessibility in System Settings → Privacy &amp; Security so Dial can identify windows, switch between them and handle shortcuts. Only grant Input Monitoring if prompted. You may need to reopen Dial.</p></details>
+<details id="previews"><summary>How do previews work?</summary>
+<p>In Dial Settings → Windows, enable previews and allow Screen Recording. Dial captures the selected window in memory and never saves the image. If space is tight, a smaller preview fits in the centre.</p>
+<p>Without this permission, you can still switch using icons and window titles. Minimised or protected windows may have no preview.</p></details>
+<details><summary>What stays on my Mac?</summary>
+<p>Dial works offline without an account. Preferences and pins are stored on your Mac. Dial listens for shortcuts and gestures without logging what you type. It sends no analytics.</p></details>
+<details><summary>How do I update or remove Dial?</summary>
+<p>Quit Dial before replacing the copy in Applications. Preferences carry over, but macOS may request permissions again. To uninstall, turn off launch at login, quit and move Dial to the Bin.</p></details>
 </div>
 </section>
 </main>
 <footer>
-<a href="https://github.com/obaksa813/dial-mac/releases/tag/v1.2.1">Dial 1.2.1</a>
-<nav aria-label="Help"><a href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/SHA256SUMS.txt">Checksums</a><a href="https://github.com/obaksa813/dial-mac/issues">Report a problem</a></nav>
+<div class="container">
+<div class="end"><div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>Dial</div>
+<a class="button" download href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/Dial-1.2.1-macOS.dmg"><svg class="i"><use href="#down"/></svg> Download for Mac</a></div>
+<div class="fine"><nav aria-label="Release"><a href="https://github.com/obaksa813/dial-mac/releases/tag/v1.2.1">Version 1.2.1</a><a download href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/Dial-1.2.1-macOS.zip">ZIP</a><a href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/SHA256SUMS.txt">Checksums</a><a href="https://github.com/obaksa813/dial-mac">GitHub</a></nav>
+<a href="https://unsplash.com/photos/layered-mountain-peaks-at-sunset-with-orange-sky-zSiqe6j9Aao">Photography by Ahmet Yüksek</a></div>
+</div>
 </footer>
-<script>
-const wheel = document.querySelector('.dial');
-const ticks = document.querySelector('.ticks');
-const needle = document.querySelector('.needle');
-const names = ['Mail','Photos','Music','Notes','Maps','Messages','Preview','Weather'];
-for(let i=0;i<80;i++){
-    const tick=document.createElementNS(ticks.namespaceURI,'path');
-    tick.setAttribute('d',i%10 ? 'M230 3v6' : 'M230 2v14');
-    tick.setAttribute('transform','rotate('+i*4.5+' 230 230)');
-    ticks.append(tick);
-}
-let current=0;
-function select(n){
-    const i=(n+8)%8;
-    if(i===current)return;
-    current=i;
-    wheel.style.backgroundPosition=(i%4)*100/3+'% '+Math.floor(i/4)*100+'%';
-    needle.style.transform='rotate('+i*45+'deg)';
-    wheel.setAttribute('aria-valuenow',i+1);
-    wheel.setAttribute('aria-valuetext',names[i]);
-}
-function aim(e){
-    const rect=wheel.getBoundingClientRect();
-    const x=e.clientX-rect.left-rect.width/2;
-    const y=e.clientY-rect.top-rect.height/2;
-    if(Math.hypot(x,y)>rect.width*.12)select(Math.round(Math.atan2(x,-y)*4/Math.PI));
-}
-wheel.addEventListener('pointerdown',aim);
-wheel.addEventListener('pointermove',aim);
-wheel.addEventListener('keydown',e=>{
-    if(e.altKey||e.ctrlKey||e.metaKey)return;
-    switch(e.key){
-        case 'ArrowRight':case 'ArrowUp':select(current+1);break;
-        case 'ArrowLeft':case 'ArrowDown':select(current-1);break;
-        case 'Home':select(0);break;
-        case 'End':select(7);break;
-        default:return;
-    }
-    e.preventDefault();
-});
-</script>
+<dialog aria-label="Screenshot"><button aria-label="Close screenshot" autofocus>×</button><img alt=""></dialog>
 </body>
 </html>
