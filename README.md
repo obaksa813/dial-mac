@@ -4,7 +4,7 @@ A free radial window switcher for macOS 15 or later, for Apple silicon and Intel
 
 **[Download Dial 1.2.1 for Mac](https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/Dial-1.2.1-macOS.dmg)** · [ZIP](https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/Dial-1.2.1-macOS.zip) · [SHA-256 checksums](https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/SHA256SUMS.txt) · [Website](https://obaksa813.github.io/dial-mac/)
 
-This free build is ad hoc signed and has not been notarised by Apple. macOS may block it. [Read Apple’s guidance on opening downloaded apps.](https://support.apple.com/en-au/102445)
+Dial has not been notarised by Apple. macOS may block it. [Read Apple’s guidance on opening downloaded apps.](https://support.apple.com/en-au/102445)
 
 ![Dial with recent windows and a separate preview](assets/preview.png)
 

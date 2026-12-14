@@ -3,68 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Dial is a free radial window switcher for Mac. Hold Command, tap Tab, point to a window and release.">
-<title>Dial • Window switcher for Mac</title>
+<title>Dial — Window switcher for Mac</title>
+<meta name="description" content="A free window switcher for Mac. Hold Command, tap Tab and point to a window. Try the wheel in your browser.">
 <link rel="icon" href="assets/dial.png">
+<link rel="preload" href="assets/wheel.jpg" as="image">
 <style>
-:root{color-scheme:dark;--bg:#101216;--soft:#b9c3d3;--mint:#73ebd3;--line:#ffffff1c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% 10%,#202b4b 0,transparent 41rem),var(--bg);color:#fafbff;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
-a{color:inherit;text-underline-offset:4px}a:hover{color:var(--mint)}:focus-visible{outline:3px solid var(--mint);outline-offset:5px}
-.wrap{width:min(1240px,90vw);margin:auto}
-header,nav,.brand,footer,.actions,.meta{display:flex;align-items:center;gap:22px}
-header,footer{justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
-nav,footer,.meta{font-size:14px;color:var(--soft)}nav a,.brand{text-decoration:none}
-.brand{font-size:25px;letter-spacing:-1px;font-weight:650;gap:6px}.brand img{width:46px;margin-left:-6px}
-.hero>*{min-width:0}.hero{display:grid;grid-template-columns:40% 60%;align-items:center;gap:0;padding:clamp(50px,6vw,98px) 0}
-.eyebrow{color:var(--mint);text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:650}
-h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(44px,4.83vw,66px);letter-spacing:-.057em;line-height:1.025;font-weight:650;margin:18px 0 22px}h1 span{color:#aabaff}
-p{color:var(--soft)}.lead{max-width:390px;font-size:19px;padding-right:12px}
-kbd{display:inline-block;font:500 .88em -apple-system,BlinkMacSystemFont,sans-serif;background:#ffffff0d;border:1px solid #ffffff2b;border-bottom-width:2px;border-radius:6px;padding:0 6px;color:#fff}
-.actions{margin:30px 0 13px;flex-wrap:wrap;gap:16px}.primary{display:inline-flex;align-items:center;gap:10px;padding:14px 20px;font-weight:650;letter-spacing:-.02em;border-radius:13px;text-decoration:none;background:#ecf1ff;color:#101827;box-shadow:0 5px 25px #667dff2e}.primary:hover{color:#111827;background:var(--mint)}
-.meta{gap:7px;font-size:13px;flex-wrap:wrap}.alt{font-size:14px}.stage{border:1px solid #ffffff20;border-radius:23px;background:#1e1e1e;overflow:hidden;box-shadow:0 28px 64px #0004}
-.stage img,.gallery img{width:100%;height:auto;display:block}figcaption{text-align:center;padding:14px 6px 0;font-size:14px;color:var(--soft)}
-.notice{border-radius:15px;background:#22242b;padding:18px 22px;display:flex;align-items:baseline;gap:14px;font-size:15px}.notice strong{white-space:nowrap;color:#ffe6aa}
-section{padding:65px 0;border-bottom:1px solid var(--line)}h2{font-size:clamp(31px,3.5vw,48px);letter-spacing:-.046em;line-height:1.12;margin-bottom:30px}
-.gallery,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.gallery a{display:flex;align-items:center;justify-content:center;background:#1e1e1e;border-radius:17px;overflow:hidden;aspect-ratio:1.42;border:1px solid var(--line)}.gallery img{object-fit:contain;height:100%}.gallery a:hover{border-color:var(--mint)}h3{font-size:20px;margin:18px 0 6px;letter-spacing:-.03em}
-.steps{counter-reset:step}.steps article:before{counter-increment:step;content:"0" counter(step);font-variant-numeric:tabular-nums;color:var(--mint);font-size:14px;font-weight:650}
-details{border-top:1px solid var(--line);padding:19px 0}summary{cursor:pointer;font-size:18px;font-weight:550}details p{max-width:780px;margin-top:10px}footer{padding:30px 0 50px;border:none;flex-wrap:wrap}
-@media(max-width:950px){.hero{grid-template-columns:1fr;gap:38px}.lead{max-width:540px}h1{font-size:clamp(38px,11.6vw,66px)}.notice{display:block}.notice p{margin-top:4px}.steps,.gallery{grid-template-columns:1fr;gap:30px}.gallery a{max-width:600px}section{padding:42px 0}.hero{padding:44px 0 30px}h3{margin-top:10px}}
-@media(max-width:520px){nav{gap:16px}nav a:first-child{display:none}header{padding:13px 0}.lead{font-size:17px}.actions{margin-top:23px}.primary{padding:13px 16px}.notice{font-size:14px}.stage{border-radius:13px}footer{gap:14px}.meta{font-size:12px}}
+:root{--ink:#22221f;--paper:#f9f8f4;--muted:#62635e;--line:#dad9d3;--blue:#244fd2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.54 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:#a2a19a}
+a:hover{color:var(--blue);text-decoration-color:currentColor}
+:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+main,footer{width:min(92%,1000px);margin:auto}
+p,h1,h2,figure{margin:0}
+.intro{display:grid;grid-template-columns:46fr 54fr;align-items:center;gap:3%;padding:clamp(76px,11vh,140px) 0 clamp(82px,11vh,140px)}
+.name{display:flex;align-items:center;gap:14px;margin:0 0 22px -10px}
+.name img{width:94px;height:94px;clip-path:inset(9.7% round 21%)}
+h1{font:normal 90px/.96 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
+h2{font:normal 34px/1.14 Georgia,"Times New Roman",serif;letter-spacing:-.04em}
+.description{font-size:clamp(21px,2vw,25px);line-height:1.3;font-weight:500;letter-spacing:-.033em}
+.intro-text{max-width:391px;margin-top:14px;font-size:18px;color:#50514e;line-height:1.63;letter-spacing:-.012em}
+kbd{font-family:inherit;font-size:.86em;border:1px solid #cccac3;border-bottom-width:2px;border-radius:5px;padding:1px 5px;background:#fff;color:#252522;white-space:nowrap}
+.downloads{display:flex;align-items:center;gap:19px;margin:31px 0 12px;font-size:15px}
+.primary{display:inline-flex;align-items:center;gap:9px;padding:12px 19px;font-size:16px;letter-spacing:-.015em;background:var(--blue);color:#fff;border-radius:10px;text-decoration:none;font-weight:550;box-shadow:inset 0 0 0 1px #0001,0 2px 2px #0001}
+.primary:hover{background:#183cac;color:white}
+.meta,aside,footer{font-size:14px;line-height:1.55;color:var(--muted)}
+aside{margin-top:15px;max-width:380px}
+.demo{position:relative;width:94%;max-width:460px;justify-self:center;aspect-ratio:1;isolation:isolate}
+.dial{position:absolute;inset:5.7%;border-radius:50%;box-shadow:0 22px 32px -8px #181e2938,0 4px 7px #151e2a30,0 0 0 1px #0003;background:#202528 url(assets/wheel.jpg) 0 0/400% 200% no-repeat;touch-action:pan-y;cursor:crosshair;user-select:none}
+.ticks,.needle{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#b4b3ac;stroke-width:1.25;pointer-events:none}
+.needle{stroke:var(--blue);stroke-width:3.4;stroke-linecap:round}
+figcaption{position:absolute;right:0;bottom:-3%;font:italic 21px/1 Georgia,serif;letter-spacing:-.04em;color:var(--blue);transform:rotate(-7deg);white-space:nowrap}
+figcaption svg{position:absolute;width:49px;height:51px;bottom:107%;left:32%;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.tap{display:none}
+.notes{border-top:1px solid var(--line);padding:44px 0 50px;display:grid;grid-template-columns:34fr 66fr;align-items:start}
+details{border-bottom:1px solid var(--line)}
+details:last-child{border:0}
+summary{position:relative;padding:18px 34px 18px 0;cursor:pointer;font-size:18px;letter-spacing:-.02em;font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:normal 22px/1 -apple-system,Arial,sans-serif;position:absolute;right:4px;top:20px;color:#676861}
+details:first-child summary{padding-top:6px}
+details:first-child summary:after{top:8px}
+details[open] summary:after{content:"−"}
+summary:hover{color:var(--blue)}
+details p{color:#53544d;font-size:16px;max-width:600px;padding:0 12px 18px 0}
+details img{display:block;max-height:390px;max-width:100%;margin:0 0 20px;border-radius:8px}
+footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);padding:25px 0 45px}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+@media(pointer:coarse){.tap{display:inline}.mouse{display:none}}
+@media(max-width:810px){
+main,footer{width:min(87%,540px)}.intro{grid-template-columns:1fr;padding:45px 0 64px;gap:40px}
+.name{margin:0 0 14px -9px;gap:10px}.name img{width:75px;height:75px}h1{font-size:72px}
+.intro-text{font-size:17px;margin-top:11px;line-height:1.55}.downloads{margin:24px 0 10px}
+.meta,aside,footer{font-size:13px}aside{margin-top:11px}.demo{max-width:390px;width:96%}
+.notes{grid-template-columns:1fr;gap:22px;padding:32px 0 24px}h2{font-size:30px}summary{font-size:17px}
+footer nav{gap:15px}figcaption{font-size:19px;bottom:-6%}figcaption svg{width:36px;height:37px}
+}
+@media(max-width:370px){.primary{font-size:15px;padding:11px 14px}.downloads{gap:12px}.description{font-size:20px}}
 </style>
 </head>
 <body>
-<div class="wrap" id="top">
-<header><a href="#top" class="brand"><img src="assets/dial.png" alt="">Dial</a><nav aria-label="Main"><a href="#features">Features</a><a href="#setup">Install</a><a href="#privacy">Privacy</a></nav></header>
 <main>
-<div class="hero">
+<section class="intro" aria-label="Dial for Mac">
 <div>
-<div class="eyebrow">Free for Mac &nbsp; / &nbsp; v1.2.1</div>
-<h1>Switch windows<br><span>with a flick.</span></h1>
-<p class="lead">Hold <kbd>⌘</kbd> and tap <kbd>Tab</kbd> to bring your windows to the pointer. Aim at one and release to switch.</p>
-<div class="actions"><a class="primary" download href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/Dial-1.2.1-macOS.dmg"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg> Download for Mac</a><a class="alt" download href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/Dial-1.2.1-macOS.zip">Get the ZIP</a></div>
-<div class="meta">macOS 15+ &nbsp; · &nbsp; Apple silicon &amp; Intel &nbsp; · &nbsp; 2.5 MB</div>
+<div class="name"><img src="assets/dial.png" alt="" width="94" height="94"><h1>Dial</h1></div>
+<p class="description">A window switcher for Mac.</p>
+<p class="intro-text">Hold <kbd>⌘</kbd> and tap <kbd>Tab</kbd> to bring up the wheel. Point at a window and release <kbd>⌘</kbd> to switch.</p>
+<div class="downloads">
+<a class="primary" download href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/Dial-1.2.1-macOS.dmg"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg>Download for Mac</a>
+<a download href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/Dial-1.2.1-macOS.zip">Get the ZIP</a>
 </div>
-<figure><div class="stage"><a href="assets/preview.png"><img src="assets/preview.png" alt="Dial showing a window preview beside two rings of apps"></a></div><figcaption>The selected window stays in view alongside your other apps.</figcaption></figure>
+<p class="meta">Free · 2.5 MB · macOS 15 or later · Apple silicon &amp; Intel</p>
+<aside><p>Dial has not been notarised by Apple. macOS may block it. <a href="https://support.apple.com/en-au/102445">Apple’s guide</a></p></aside>
 </div>
-<aside class="notice"><strong>Before installing</strong><p>This free build is ad hoc signed and has not been notarised by Apple. macOS may block it. <a href="https://support.apple.com/en-au/102445">Apple’s guidance on opening apps</a></p></aside>
-<section id="features"><h2>Make the wheel yours.</h2>
-<div class="gallery">
-<article><a href="assets/drag-pin.png"><img src="assets/drag-pin.png" alt="Dragging an app to an outer slot"></a><h3>Pin your favourites</h3><p>Drag an app to the outer ring to keep it in reach. Fill the gaps with other running apps.</p></article>
-<article><a href="assets/ring-settings.png"><img src="assets/ring-settings.png" alt="Settings for the size and direction of each ring"></a><h3>Choose your layout</h3><p>Choose one ring or two, set up to 12 apps per ring and use Tab to cycle through more windows.</p></article>
-<article><a href="assets/menu-preview.png"><img src="assets/menu-preview.png" alt="Menu bar app search and a large window preview"></a><h3>Search from the menu bar</h3><p>Find an app by name or pick a recent one. Turn on previews to see the selected window.</p></article>
-</div></section>
-<section id="setup"><h2>Get started.</h2>
-<div class="steps"><article><h3>Move Dial to Applications</h3><p>Open the disk image, drag Dial into Applications and eject the disk image. Open Dial from Applications. If macOS blocks the app, review <a href="https://support.apple.com/en-au/102445">Apple’s advice</a> before proceeding.</p></article>
-<article><h3>Try the sample wheel</h3><p>Choose Enable ⌘Tab and allow Accessibility in System Settings. Enable Input Monitoring only if Dial asks for it. You can also keep the standard Mac switcher.</p></article>
-<article><h3>Switch your first window</h3><p>Hold ⌘ and tap Tab. Tap again to cycle, release ⌘ to switch or press Escape to cancel. Press comma with the wheel open for Settings.</p></article></div>
+<figure class="demo">
+<svg class="ticks" viewBox="0 0 460 460" aria-hidden="true"></svg>
+<svg class="needle" viewBox="0 0 460 460" aria-hidden="true"><path d="M230 2v14"/></svg>
+<div class="dial" role="slider" tabindex="0" aria-label="Try the wheel with the arrow keys" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1" aria-valuetext="Mail"></div>
+<figcaption><span class="mouse">Try the wheel</span><span class="tap">Tap an icon</span>
+<svg viewBox="0 0 50 52" aria-hidden="true"><path d="M44 47C49 29 36 11 9 9M18 3L7 9l10 8"/></svg></figcaption>
+</figure>
 </section>
-<section id="privacy"><h2>Privacy and support.</h2>
-<details open><summary>What does Dial access?</summary><p>Dial runs locally. It uses Accessibility to identify and focus windows and listens for switching shortcuts and pointer gestures. It does not log typed text, send analytics or require an account. Pins and preferences stay on your Mac.</p></details>
-<details><summary>Are window previews optional?</summary><p>Yes. In Dial Settings → Windows, allow Screen Recording to show previews. Dial keeps the selected image in memory and does not save it. Without access, you can still use app icons and window titles.</p></details>
-<details><summary>How do I update or remove Dial?</summary><p>Quit Dial from the menu bar before replacing the copy in Applications. Your settings stay on your Mac. macOS may request permissions again after updates. To uninstall, turn off launch at login, quit Dial and move it to the Bin.</p></details>
-<details><summary>How do I verify the download?</summary><p>Compare the SHA-256 digest of the downloaded file with <a href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/SHA256SUMS.txt">the release checksums</a>. This checks the file against this release. It does not establish Apple approval.</p></details>
-</section></main>
-<footer><span>Dial &nbsp; · &nbsp; 1.2.1 &nbsp; · &nbsp; macOS</span><a href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/SHA256SUMS.txt">SHA-256 checksums</a><a href="#top">Back to top ↑</a></footer>
+<section class="notes" aria-labelledby="notes"><h2 id="notes">Using Dial</h2>
+<div>
+<details id="install" open>
+<summary>Installing on your Mac</summary>
+<p>Open the disk image, drag Dial into Applications and eject the disk image. Open Dial from Applications. You’ll find it in the menu bar.</p>
+<p>Try the sample wheel, then choose <strong>Enable ⌘Tab</strong>. Allow Accessibility in System Settings → Privacy &amp; Security so Dial can switch windows. Only allow Input Monitoring if prompted.</p>
+</details>
+<details>
+<summary>Switching with the keyboard</summary>
+<p>A quick <kbd>⌘</kbd> <kbd>Tab</kbd> goes back to your previous window. Keep holding Command and tap Tab to cycle, or add Shift to go backwards. Escape cancels. Press comma while the wheel is open for Settings.</p>
+</details>
+<details>
+<summary>Keeping an app in the same spot</summary>
+<p>Drag an app onto the outer ring to pin it. You can also right-click to pin or unpin it. In Settings → Rings, choose how many apps fit on each ring and whether spare slots show running apps.</p>
+<a href="assets/drag-pin.png"><img loading="lazy" src="assets/drag-pin.png" alt="Dragging Maps to the fourth slot on the outer ring"></a>
+<a href="assets/ring-settings.png"><img loading="lazy" src="assets/ring-settings.png" alt="Settings for the number of apps in each ring"></a>
+</details>
+<details>
+<summary>Window previews and privacy</summary>
+<p>Turn on previews in Settings → Windows and allow Screen Recording. You can skip this and use the app icons and window titles instead.</p>
+<a href="assets/preview.png"><img loading="lazy" src="assets/preview.png" alt="A window preview beside the wheel"></a>
+<p>Dial keeps previews in memory. It listens for shortcuts and gestures without recording what you type. Your preferences and pins stay on your Mac. Dial has no analytics.</p>
+<a href="assets/menu-preview.png"><img loading="lazy" src="assets/menu-preview.png" alt="A window preview beside the menu bar list"></a>
+</details>
+<details>
+<summary>Updating or removing Dial</summary>
+<p>Quit Dial from its menu bar icon before replacing it in Applications. Your settings carry over, although macOS may ask for permissions again.</p>
+<p>To go back to the Mac switcher, turn off <strong>Enable Command+Tab takeover</strong>. To uninstall Dial, disable launch at login, quit Dial and move it to the Bin.</p>
+</details>
 </div>
+</section>
+</main>
+<footer>
+<a href="https://github.com/obaksa813/dial-mac/releases/tag/v1.2.1">Dial 1.2.1</a>
+<nav aria-label="Help"><a href="https://github.com/obaksa813/dial-mac/releases/download/v1.2.1/SHA256SUMS.txt">Checksums</a><a href="https://github.com/obaksa813/dial-mac/issues">Report a problem</a></nav>
+</footer>
+<script>
+const wheel = document.querySelector('.dial');
+const ticks = document.querySelector('.ticks');
+const needle = document.querySelector('.needle');
+const names = ['Mail','Photos','Music','Notes','Maps','Messages','Preview','Weather'];
+for(let i=0;i<80;i++){
+    const tick=document.createElementNS(ticks.namespaceURI,'path');
+    tick.setAttribute('d',i%10 ? 'M230 3v6' : 'M230 2v14');
+    tick.setAttribute('transform','rotate('+i*4.5+' 230 230)');
+    ticks.append(tick);
+}
+let current=0;
+function select(n){
+    const i=(n+8)%8;
+    if(i===current)return;
+    current=i;
+    wheel.style.backgroundPosition=(i%4)*100/3+'% '+Math.floor(i/4)*100+'%';
+    needle.style.transform='rotate('+i*45+'deg)';
+    wheel.setAttribute('aria-valuenow',i+1);
+    wheel.setAttribute('aria-valuetext',names[i]);
+}
+function aim(e){
+    const rect=wheel.getBoundingClientRect();
+    const x=e.clientX-rect.left-rect.width/2;
+    const y=e.clientY-rect.top-rect.height/2;
+    if(Math.hypot(x,y)>rect.width*.12)select(Math.round(Math.atan2(x,-y)*4/Math.PI));
+}
+wheel.addEventListener('pointerdown',aim);
+wheel.addEventListener('pointermove',aim);
+wheel.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    switch(e.key){
+        case 'ArrowRight':case 'ArrowUp':select(current+1);break;
+        case 'ArrowLeft':case 'ArrowDown':select(current-1);break;
+        case 'Home':select(0);break;
+        case 'End':select(7);break;
+        default:return;
+    }
+    e.preventDefault();
+});
+</script>
 </body>
 </html>
